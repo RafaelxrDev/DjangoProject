@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Projetos{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-3">Projetos</h1>
+
+{% if projetos %}
+  <div class="list-group">
+    {% for projeto in projetos %}
+      <div class="list-group-item">
+        <h5 class="mb-1">
+          <a href="{% url 'projeto_detail' projeto.pk %}">
+            {{ projeto.nome }}
+          </a>
+        </h5>
+
+        <p class="mb-1 text-muted">
+          {{ projeto.descricao|default:"Sem descrição" }}
+        </p>
+
+        <small>Status: {{ projeto.status }}</small>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="alert alert-info">
+    Nenhum projeto cadastrado ainda.
+  </div>
+{% endif %}
+{% endblock %}

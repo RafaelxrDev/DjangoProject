@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ projeto.nome }}{% endblock %}
+
+{% block content %}
+<h1 class="h3">{{ projeto.nome }}</h1>
+
+<p class="text-muted">
+  {{ projeto.descricao|default:"Sem descrição" }}
+</p>
+
+<p><strong>Status:</strong> {{ projeto.status }}</p>
+
+<a class="btn btn-link" href="{% url 'home' %}">← Voltar</a>
+{% endblock %}
