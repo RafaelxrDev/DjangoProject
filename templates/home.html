@@ -5,6 +5,9 @@
 {% block content %}
 <h1 class="h3 mb-3">Projetos</h1>
 
+    <a class="btn btn-primary mb-3" href="{% url 'projeto_create' %}">Novo Projeto</a>
+
+
 {% if projetos %}
   <div class="list-group">
     {% for projeto in projetos %}

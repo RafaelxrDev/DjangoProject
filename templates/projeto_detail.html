@@ -1,14 +1,51 @@
 {% extends "base.html" %}
+
 {% block title %}{{ projeto.nome }}{% endblock %}
 
 {% block content %}
-<h1 class="h3">{{ projeto.nome }}</h1>
+<div class="d-flex justify-content-between align-items-start">
+  <div>
+    <h1 class="h3">{{ projeto.nome }}</h1>
+    <p class="text-muted">{{ projeto.descricao|default:"Sem descrição" }}</p>
+    <p><strong>Status:</strong> {{ projeto.status }}</p>
+  </div>
 
-<p class="text-muted">
-  {{ projeto.descricao|default:"Sem descrição" }}
-</p>
+  <div>
+    <a class="btn btn-primary" href="{% url 'atividade_create' projeto.pk %}">
+      Nova Atividade
+    </a>
+  </div>
+</div>
 
-<p><strong>Status:</strong> {{ projeto.status }}</p>
+<hr>
 
-<a class="btn btn-link" href="{% url 'home' %}">← Voltar</a>
+<h2 class="h5 mt-3">Atividades</h2>
+
+{% if projeto.atividades.all %}
+  <div class="list-group">
+    {% for atividade in projeto.atividades.all %}
+      <div class="list-group-item">
+        <div class="d-flex justify-content-between">
+          <strong>{{ atividade.titulo }}</strong>
+          <span class="badge bg-light text-dark">{{ atividade.status }}</span>
+        </div>
+
+        <div class="small text-muted">
+          Prazo: {{ atividade.prazo|default:"-" }} |
+          Atribuído: {{ atividade.atribuido_para|default:"-" }}
+        </div>
+
+        {% if atividade.descricao %}
+          <p class="mb-0 mt-2">{{ atividade.descricao }}</p>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="alert alert-info">
+    Nenhuma atividade cadastrada para este projeto.
+  </div>
+{% endif %}
+
+<a class="btn btn-link mt-3" href="{% url 'home' %}">← Voltar</a>
 {% endblock %}

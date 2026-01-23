@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Novo Projeto{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-3">Novo Projeto</h1>
+
+<form method="post" class="card card-body">
+  {% csrf_token %}
+
+  <div class="mb-3">
+    <label class="form-label">Nome</label>
+    {{ form.nome }}
+    {% for error in form.nome.errors %}
+      <div class="text-danger small">{{ error }}</div>
+    {% endfor %}
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Descrição</label>
+    {{ form.descricao }}
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Status</label>
+    {{ form.status }}
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Data início</label>
+      {{ form.data_inicio }}
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Data fim</label>
+      {{ form.data_fim }}
+    </div>
+  </div>
+
+  <div class="mt-2">
+    <button class="btn btn-success" type="submit">Salvar</button>
+    <a class="btn btn-secondary" href="{% url 'home' %}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}
